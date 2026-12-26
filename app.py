@@ -358,7 +358,7 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 
 **Grenzen.** Die Gewinnwahrscheinlichkeiten des Elfmeterschießens sind **exakt**, aber für dieses Modell; sie sagen nichts darüber, wie stark die Abhängigkeit im echten Spiel ist. Die Messreihen der Wahlreihenfolge sind
 **Stichproben** (2.000 Bewertungsmatrizen je Zelle); Unterschiede unterhalb von etwa zwei Standardfehlern sind kein Befund. Der Abschlag *d* ist ein Regler, keine geschätzte Größe.
-Zur Wirklichkeit (nur aus Suchergebnissen, nicht im Volltext gelesen): Die IFAB hat ABBA im Elfmeterschießen 2018 verworfen, die Evidenz zu einem Startvorteil ist uneinheitlich und in Daten umstritten.
+Zur Wirklichkeit: Die IFAB hat den Versuch mit AB-BA nicht übernommen (Circular Nr. 15 vom 11. März 2019). Ob die zuerst schießende Mannschaft öfter gewinnt, ist in den Daten umstritten (60,5 % bei Apesteguia und Palacios-Huerta, 53,4 % und nicht signifikant bei Kocher, Lenz und Sutter).
 Eine „Catch-Up“-Wahlfolge ist nicht umgesetzt.
 
 **Bekannte Probleme.** Nur mit dem Streamlit-Testrahmen (AppTest) geprüft, nicht mit echten Mausklicks in verschiedenen Browsern. Die Messreihen der Wahlreihenfolge brauchen beim ersten Aufruf einige Sekunden.
@@ -424,8 +424,9 @@ with st.expander("📐 Mathematische Formulierung"):
     st.markdown(r"$$\Delta = \mathbb{E}\big[V_1 - V_k\big], \qquad V_i = \sum_{g \text{ von } i \text{ gewählt}} v_{ig}$$")
     st.markdown(
         r"""
-**Literatur (nur Hinweise, nicht im Volltext gelesen).** Apesteguia und Palacios-Huerta (2010, American Economic Review) zum Startvorteil im Elfmeterschießen (aus dem Gedächtnis, ungeprüft); Prouhet (1851) und Thue (1912) zur Thue-Morse-Folge (aus dem Gedächtnis, ungeprüft);
-IFAB-Entscheidung zu ABBA 2018 (aus Suchergebnissen, nicht gelesen).
+**Literatur.** Apesteguia und Palacios-Huerta (2010, American Economic Review; gelesen ist die Vorabfassung, UPF-Arbeitspapier 1116): 60,5 \% Siege der zuerst schießenden Mannschaft. Kocher, Lenz und Sutter (IZA Discussion Paper 4846):
+262 Elfmeterschießen, 53,4 \%, nicht signifikant. IFAB Circular Nr. 15 (11. März 2019): Der Versuch mit AB-BA wird nicht übernommen. Allouche und Shallit (1999): Die Thue-Morse-Folge steckt schon bei Prouhet (1851) und kommt bei Thue (1906) vor;
+Abschnitt 5.1 nennt auch die Fassung für mehr als zwei Teilmengen.
         """
     )
 

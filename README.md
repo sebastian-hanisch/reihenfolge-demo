@@ -34,7 +34,7 @@ alle restlichen Schüsse trifft und die andere alle verfehlt. Bei Gleichstand fo
 Im Sudden Death liegt nur der Zweite eines Paares zurück, und nur nach einem Treffer des Ersten.
 
 **Wahlreihenfolge** (`rei_choice.py`). k Personen (2 bis 4) wählen abwechselnd je ein unteilbares Gut aus m Gütern (4 bis 24); jede Person nimmt das ihr wertvollste freie Gut (Gleichstand: kleinere Gutnummer); Bewertungen sind additiv. Wahlfolgen: **Reihum** (t mod k), **Schlange** (vorwärts, rückwärts, vorwärts, …), **Thue-Morse** (Stellensumme von t zur Basis k modulo k; für k = 2 die Thue-Morse-Folge ABBABAAB…, für k > 2 die Verallgemeinerung nach Prouhet,
-aus dem Gedächtnis, nicht nachgelesen). Geschmack: v = w · c + (1 − w) · e mit gleichverteilten Zufallszahlen c (je Gut, für alle gleich) und e (je Person und Gut); w = 0 heißt unabhängiger Geschmack, w = 1 gleiche Bewertung aller. Gemessen wird der **Vorteil der ersten gegenüber der letzten Person**, gemittelt über die Bewertungsmatrizen.
+Stellensumme modulo k, vgl. Allouche und Shallit, Abschnitt 5.1). Geschmack: v = w · c + (1 − w) · e mit gleichverteilten Zufallszahlen c (je Gut, für alle gleich) und e (je Person und Gut); w = 0 heißt unabhängiger Geschmack, w = 1 gleiche Bewertung aller. Gemessen wird der **Vorteil der ersten gegenüber der letzten Person**, gemittelt über die Bewertungsmatrizen.
 Formeln und Symbole im 📐-Expander der App.
 
 ## Methodik
@@ -82,14 +82,14 @@ Elfmeterschießen: exakt (Rekursion), zwei gleich starke Mannschaften, A schieß
 
 ## Ehrliche Grenzen
 
-- **Der Abschlag d ist ein Regler, keine Schätzung.** Dass Schützen im Rückstand schlechter treffen, ist hier eine Annahme; ob und wie stark das echt ist und ob es einen Startvorteil gibt, sagt die Demo nicht. Zur Wirklichkeit (nur aus Suchergebnissen, nicht im Volltext gelesen): die IFAB hat ABBA im Elfmeterschießen 2018 verworfen, die Evidenz zu einem Startvorteil ist uneinheitlich, in Daten ist er umstritten.
+- **Der Abschlag d ist ein Regler, keine Schätzung.** Dass Schützen im Rückstand schlechter treffen, ist hier eine Annahme; ob und wie stark das echt ist und ob es einen Startvorteil gibt, sagt die Demo nicht. Zur Wirklichkeit: Die IFAB hat den Versuch mit AB-BA nicht übernommen (Circular Nr. 15 vom 11. März 2019). Ob die zuerst schießende Mannschaft öfter gewinnt, ist umstritten: Apesteguia und Palacios-Huerta berichten 60,5 %, Kocher, Lenz und Sutter in 262 Elfmeterschießen 53,4 %, nicht signifikant (siehe Literatur).
 - **Nur zwei gleich starke Mannschaften in der App.** Die Rechnung kann ungleiche p und d (Tests), die App zeigt nur gleich starke und eine Zeile mit ungleichen ohne Abhängigkeit.
 - **Der Abschlag hängt nur vom Rückstand ab,** nicht von der Höhe des Rückstands, der Nummer des Schusses oder dem Schützen.
 - **ABBA hier heißt: Paare wechseln den Beginn.** Andere Reihenfolgen (Thue-Morse im Elfmeterschießen, ABBAAB…) sind nicht gerechnet.
 - **Wahlreihenfolge: Stichprobe.** 2.000 Bewertungsmatrizen je Zelle; Unterschiede unterhalb von etwa zwei Standardfehlern sind kein Befund. Die Standardfehler gelten für das Mittel über alle Matrizen, die Spalten je Zufalls-Seed zeigen die Streuung zwischen fünf Messreihen. Das Geschmacksmodell (gleichverteilt, ein gemeinsamer Wert je Gut mit Gewicht w) ist eine Annahme.
 - **Ehrliche Bewertung, additiv.** Wer weiß, nach welcher Folge gewählt wird, kann strategisch anders bewerten oder wählen; das ist nicht modelliert. Wie sich die Zahlen mit der Zahl der Güter ändern (Experiment 3), ist für Vielfache von k gemessen; die Vorzeichen von Schlange und Thue-Morse wechseln dabei (die kleinen Werte liegen bei ein bis drei Standardfehlern), ein einfaches Gesetz ist nicht belegt.
 - **Mehrere Wahlen sind nicht unabhängig voneinander** (frühere Wahlen verändern, was später bleibt); die Standardfehler berücksichtigen nur die Streuung zwischen den Bewertungsmatrizen.
-- **Nur mit dem Streamlit-Testrahmen (AppTest) geprüft**, nicht mit echten Mausklicks im Browser und nicht mit dem Linux-Check (Docker).
+- **Nur mit dem Streamlit-Testrahmen (AppTest) geprüft**, nicht mit echten Mausklicks im Browser; unter Linux laufen die Tests in GitHub Actions.
 
 ## Bewusst nicht umgesetzt
 
@@ -100,10 +100,14 @@ Elfmeterschießen: exakt (Rekursion), zwei gleich starke Mannschaften, A schieß
 - **Felddaten** (echte Elfmeterschießen, echte Aufteilungen).
 - **PDF-Export** (die Demo hat keine Ergebnisse, die man ausdrucken müsste).
 
-## Literatur (nicht im Volltext gelesen)
+## Literatur
 
-Alle Angaben aus dem Gedächtnis oder aus Suchergebnissen, ungeprüft: Apesteguia und Palacios-Huerta (2010, American Economic Review) zum Startvorteil im Elfmeterschießen; Prouhet (1851) und Thue (1912) zur Thue-Morse-Folge; IFAB-Entscheidung zu ABBA 2018 (Suchergebnisse).
-Keine Zahl dieser README stammt aus der Literatur.
+- Apesteguia, J. und Palacios-Huerta, I. (2010), „Psychological Pressure in Competitive Environments“, American Economic Review. Gelesen ist die Vorabfassung ([UPF-Arbeitspapier 1116](https://econ-papers.upf.edu/papers/1116.pdf), Oktober 2008): Die zuerst schießende Mannschaft gewinnt 60,5 % der Elfmeterschießen (Abschnitt 1: 129 Elfmeterschießen 1976–2003; die Zusammenfassung nennt 262).
+- Kocher, M. G., Lenz, M. V. und Sutter, M. (2010), Kommentar dazu, [IZA Discussion Paper 4846](https://docs.iza.org/dp4846.pdf): 262 Elfmeterschießen, 53,4 %, nicht signifikant von 50 % verschieden.
+- The IFAB, [Circular no. 15](https://downloads.theifab.com/downloads/circular-15_en?l=en) vom 11. März 2019 (Generalversammlung am 2. März 2019): Der Versuch mit der Reihenfolge AB-BA war nicht erfolgreich, es bleibt bei AB-AB.
+- Allouche, J.-P. und Shallit, J. (1999), [The ubiquitous Prouhet-Thue-Morse sequence](https://cs.uwaterloo.ca/~shallit/Papers/ubiq.pdf): Die Folge kommt bei Thue (1906) vor und steckt schon in einer Arbeit von Prouhet (1851); Abschnitt 5.1 nennt auch die Fassung für mehr als zwei Teilmengen (Stellensumme zur Basis q modulo q).
+
+Die Messwerte dieser README stammen aus dem Modell der Demo, nicht aus der Literatur.
 
 ## Verifikation
 
@@ -111,7 +115,7 @@ Keine Zahl dieser README stammt aus der Literatur.
 - **Presets:** vollständig, Werte innerhalb der Reglergrenzen, Standard-Preset gleich Standardeinstellung, jede Hilfe gegen die Rechnung.
 - **Oberfläche:** AppTest: jeder Knopf, jeder Regler an Minimum und Maximum, jede Auswahl, alle Minima und alle Maxima zugleich, Permalink, Kennzahlen aus den Reglerwerten (Schlüsselwörter), Verdikte gegen die Kernrechnung, Footer, Laufzeit-Importe.
 - **Layout:** Schnellstart oben in der Seitenleiste, fester Kopf, aktives Preset hervorgehoben; jede Regleränderung hebt die Markierung auf (`tests/test_layout.py`).
-- **Nicht geprüft:** Docker/Linux-Check, Browseransicht (KaTeX, Sticky-Kopf), Lesetest der Texte, erneute Prüfung nach den Korrekturen der unabhängigen Aussagenprüfung (diese ist gelaufen, ihre Korrekturen sind eingearbeitet).
+- **Nicht geprüft:** Browseransicht (KaTeX, Sticky-Kopf), Lesetest der Texte, erneute Prüfung nach den Korrekturen der unabhängigen Aussagenprüfung (diese ist gelaufen, ihre Korrekturen sind eingearbeitet).
 
 ## Dateistruktur
 

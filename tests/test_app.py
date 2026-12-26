@@ -177,7 +177,7 @@ def test_demarcation_and_assumption_texts_are_present(at):
     assert "unteilbare-gueter-demo" in texts
     assert "Wo die Annahmen enden" in " ".join(s.value for s in at.subheader)
     assert _expander(at, "⚠️ Annahmen, Grenzen und bekannte Probleme")
-    assert "nur aus Suchergebnissen, nicht im Volltext gelesen" in _expander(at, "⚠️ Annahmen, Grenzen und bekannte Probleme").markdown[0].value
+    assert "Circular Nr. 15 vom 11. März 2019" in _expander(at, "⚠️ Annahmen, Grenzen und bekannte Probleme").markdown[0].value
     assert "Catch-Up" in _expander(at, "⚠️ Annahmen, Grenzen und bekannte Probleme").markdown[0].value
 
 
